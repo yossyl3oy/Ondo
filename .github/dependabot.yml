@@ -8,10 +8,15 @@ updates:
       rust-dependencies:
         patterns: ["*"]
     ignore:
-      # windows-core must match the version re-exported by `windows` (the
-      # #[interface] macro expands to ::windows_core paths). windows-core has
-      # moved to 0.100 while windows is still 0.62, so bump both by hand.
+      # windows and windows-core must stay on the same version (the
+      # #[interface] macro in audio.rs expands to ::windows_core paths), and
+      # that version must match webview2-com, whose COM types main.rs casts
+      # with windows_core::Interface. Both have moved past 0.100 while
+      # webview2-com 0.39 and Tauri still use 0.62, so bump them together by
+      # hand once webview2-com moves.
       - dependency-name: windows-core
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: windows
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
 
   - package-ecosystem: npm
