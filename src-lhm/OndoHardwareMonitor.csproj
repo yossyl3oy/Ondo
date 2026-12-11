@@ -29,7 +29,7 @@
   <ItemGroup>
     <!-- Use prerelease NuGet package with PawnIO support (replaces WinRing0 blocked by Windows Defender) -->
     <!-- PawnIO driver must be installed separately from https://pawnio.eu/ -->
-    <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.7-pre792" />
+    <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.7-pre794" />
   </ItemGroup>
 
   <!-- Fail the build when a package silently falls back to its netstandard build.
